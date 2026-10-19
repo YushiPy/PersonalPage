@@ -1,532 +1,456 @@
 <!DOCTYPE html>
-<html lang="en" class="dark">
+<html lang="en">
 <head>
-	<meta charset="UTF-8" />
-	<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-	<title>Gabriel F. Ushijima</title>
-	<meta name="description" content="Gabriel F. Ushijima is a Computer Science student at IME-USP working on computational geometry, optimization, research software, and quantitative finance." />
-	<link rel="icon" href="img/favicon.svg" type="image/svg+xml" />
-	<script src="https://cdn.tailwindcss.com"></script>
-	<link rel="preconnect" href="https://fonts.googleapis.com" />
-	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-	<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=DM+Sans:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet" />
-
-	<script>
-		tailwind.config = {
-			darkMode: 'class',
-			theme: {
-				extend: {
-					colors: {
-						bg:      'var(--bg)',
-						surface: 'var(--surface)',
-						border:  'var(--border)',
-						text:    'var(--text)',
-						muted:   'var(--muted)',
-						accent:  'var(--accent)',
-						tag:     'var(--tag)',
-					},
-					fontFamily: {
-						mono: ['"JetBrains Mono"', 'monospace'],
-						sans: ['"DM Sans"', 'sans-serif'],
-					}
-				}
-			}
-		}
-	</script>
-
-	<style>
-		:root {
-			--bg:      #0d1117;
-			--surface: #161b22;
-			--border:  #30363d;
-			--text:    #e6edf3;
-			--muted:   #8b949e;
-			--accent:  #58a6ff;
-			--tag:     #21262d;
-		}
-		html.light {
-			--bg:      #ffffff;
-			--surface: #f6f8fa;
-			--border:  #d0d7de;
-			--text:    #1f2328;
-			--muted:   #656d76;
-			--accent:  #0969da;
-			--tag:     #eaeef2;
-		}
-
-		* { box-sizing: border-box; margin: 0; padding: 0; }
-
-		html {
-			scroll-behavior: smooth;
-		}
-
-		body {
-			background-color: var(--bg);
-			color: var(--text);
-			font-family: 'DM Sans', sans-serif;
-			font-size: 17px;
-		}
-
-		::-webkit-scrollbar { width: 6px; }
-		::-webkit-scrollbar-track { background: var(--bg); }
-		::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
-
-		/* ── Sidebar ── */
-		#sidebar {
-			position: fixed;
-			top: 0;
-			left: 0;
-			width: 320px;
-			height: 100vh;
-			background: var(--surface);
-			border-right: 1px solid var(--border);
-			overflow-y: auto;
-			padding: 2rem 2.75rem 2rem 3rem;
-			display: flex;
-			flex-direction: column;
-			gap: 2rem;
-			align-items: flex-start;
-			text-align: left;
-		}
-
-		/* ── Main ── */
-		#main {
-			margin-left: 320px;
-			padding: 3rem 4rem;
-			max-width: 1200px;
-		}
-
-		/* ── Nav ── */
-		.nav-link {
-			display: flex;
-			align-items: center;
-			gap: 0.5rem;
-			font-family: 'JetBrains Mono', monospace;
-			font-size: 17px;
-			color: var(--muted);
-			text-decoration: none;
-			padding: 0.35rem 0;
-			transition: color 0.15s;
-		}
-		.nav-link:hover { color: var(--accent); }
-		.nav-link.active { color: var(--text); font-weight: 500; }
-
-		/* ── Sections ── */
-		.section { margin-bottom: 4.5rem; }
-
-		.section-title {
-			font-family: 'JetBrains Mono', monospace;
-			font-size: 1.10rem;
-			font-weight: 600;
-			letter-spacing: 0.12em;
-			text-transform: uppercase;
-			color: var(--muted);
-			margin-bottom: 1.5rem;
-			padding-bottom: 0.6rem;
-			border-bottom: 1px solid var(--border);
-		}
-
-		/* ── Cards ── */
-		.project-card {
-			background: var(--surface);
-			border: 1px solid var(--border);
-			border-radius: 8px;
-			padding: 1.4rem;
-			margin-bottom: 1rem;
-			transition: border-color 0.15s;
-		}
-		.project-card:hover { border-color: var(--accent); }
-
-		.card-img {
-			width: 100%;
-			border-radius: 6px;
-			margin-bottom: 1rem;
-			border: 1px solid var(--border);
-			object-fit: cover;
-			max-height: 340px;
-			cursor: zoom-in;
-			transition: opacity 0.15s;
-		}
-		.card-img:hover { opacity: 0.85; }
-
-		/* ── Tags ── */
-		.tag {
-			background: var(--tag);
-			border: 1px solid var(--border);
-			color: var(--muted);
-			font-family: 'JetBrains Mono', monospace;
-			font-size: 0.72rem;
-			padding: 3px 11px;
-			border-radius: 999px;
-		}
-
-		/* ── Links ── */
-		a.link {
-			color: var(--accent);
-			text-decoration: none;
-		}
-		a.link:hover { text-decoration: underline; }
-
-		/* ── Fade in ── */
-		.section {
-			opacity: 0;
-			transform: translateY(10px);
-			animation: fadeUp 0.4s ease forwards;
-		}
-		.section:nth-child(1) { animation-delay: 0.05s; }
-		.section:nth-child(2) { animation-delay: 0.12s; }
-		.section:nth-child(3) { animation-delay: 0.19s; }
-		.section:nth-child(4) { animation-delay: 0.26s; }
-		@keyframes fadeUp { to { opacity: 1; transform: translateY(0); } }
-
-		/* ── Avatar ── */
-		.avatar {
-			width: 180px;
-			height: 180px;
-			border-radius: 50%;
-			object-fit: cover;
-			border: 2px solid var(--border);
-		}
-
-		/* ── Theme toggle ── */
-		#theme-toggle {
-			background: none;
-			border: none;
-			cursor: pointer;
-			color: var(--muted);
-			padding: 4px;
-			transition: color 0.15s;
-			line-height: 0;
-		}
-		#theme-toggle:hover { color: var(--accent); }
-
-		/* ── Image overlay ── */
-		#overlay {
-			position: fixed;
-			inset: 0;
-			background: rgba(0, 0, 0, 0.85);
-			z-index: 1000;
-			align-items: center;
-			justify-content: center;
-			cursor: zoom-out;
-			display: flex;
-			opacity: 0;
-			pointer-events: none;
-			transition: opacity 0.25s ease;
-		}
-		#overlay.open {
-			opacity: 1;
-			pointer-events: all;
-		}
-		#overlay img {
-			max-width: 75vw;
-			max-height: 75vh;
-			border-radius: 8px;
-			object-fit: contain;
-			box-shadow: 0 8px 40px rgba(0,0,0,0.6);
-			transform: scale(0.92);
-			transition: transform 0.25s ease;
-		}
-		#overlay.open img {
-			transform: scale(1);
-		}
-
-		/* ── Mobile ── */
-		@media (max-width: 720px) {
-			#sidebar { display: none; }
-			#main { margin-left: 0; padding: 2rem 1.25rem; }
-		}
-	</style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Gabriel Ushijima</title>
+  <meta name="description" content="Gabriel Freire Ushijima — Computer Science at IME-USP, FAPESP undergraduate researcher working on exact algorithms for the Touring Polygons Problem and the TSP with Neighborhoods." />
+  <meta property="og:title" content="Gabriel Ushijima" />
+  <meta property="og:description" content="Exact algorithms for routing through polygons, and the software that makes them visible." />
+  <meta property="og:image" content="img/TSPN.jpg" />
+  <meta name="theme-color" content="#f4f3ef" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#0f1113" media="(prefers-color-scheme: dark)" />
+  <link rel="icon" href="img/favicon.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/site.css?v=11" />
+  <script>
+    document.documentElement.classList.add('js');
+    try {
+      const t = localStorage.getItem('personalpage-theme');
+      if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t;
+    } catch (_) {}
+  </script>
 </head>
 <body>
+  <a class="skip-link" href="#main">Skip to content</a>
 
-<!-- ─── IMAGE OVERLAY ─────────────────────────────────── -->
-<div id="overlay" onclick="closeOverlay()">
-	<img id="overlay-img" src="" alt="" />
-</div>
+  <header class="site-header">
+    <div class="shell header-inner">
+      <a class="brand" href="#top">
+        <svg class="brand-mark" viewBox="0 0 680 680" aria-hidden="true"><polygon points="340,130 560,510 120,510" fill="none" stroke="currentColor" stroke-width="44" stroke-linejoin="round" /><line x1="90" y1="380" x2="590" y2="300" class="brand-route" stroke-width="34" stroke-linecap="round" /><circle cx="90" cy="380" r="46" class="brand-dot" /><circle cx="590" cy="300" r="46" class="brand-dot" /></svg>
+        <span>Gabriel Ushijima</span>
+      </a>
+      <nav class="site-nav" id="site-nav" aria-label="Main">
+        <a href="#research">Research</a>
+        <a href="#projects">Projects</a>
+        <a href="#teaching">Teaching</a>
+        <a href="#about">About</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <div class="header-actions">
+        <a class="cv-link" href="cv/gabriel_ushijima_cv_en.pdf">CV</a>
+        <button class="icon-button" id="theme-toggle" type="button" aria-label="Toggle color theme">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.6" /><path d="M12 3.5a8.5 8.5 0 0 1 0 17z" fill="currentColor" /></svg>
+        </button>
+        <button class="icon-button menu-toggle" id="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h16M4 16h16" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" /></svg>
+        </button>
+      </div>
+    </div>
+  </header>
 
-<!-- ─── SIDEBAR ──────────────────────────────────────── -->
-<aside id="sidebar">
+  <main id="main">
+    <!-- Hero -->
+    <section class="hero shell" id="top">
+      <div class="hero-text">
+        <p class="kicker">Computer Science · IME-USP · São Paulo</p>
+        <h1>Gabriel Freire Ushijima</h1>
+        <p class="lede">I work on exact algorithms for finding the shortest route through a set of polygonal regions — and I like building the tools that let other people <em>see</em> those routes: visualizers, games, web apps.</p>
+        <p class="lede-sub">Undergraduate researcher funded by FAPESP, advised by Prof. Ernesto G. Birgin. Previously TA for Nonlinear Optimization.</p>
+        <div class="hero-links">
+          <a class="btn btn-solid" href="#research">Read about the research</a>
+          <a class="btn" href="#projects">Projects</a>
+          <span class="hero-socials">
+            <a href="https://github.com/YushiPy" target="_blank" rel="noopener">GitHub</a>
+            <a href="https://www.linkedin.com/in/gabriel-ushijima-389332358/" target="_blank" rel="noopener">LinkedIn</a>
+            <a href="mailto:gabrielushijima@gmail.com">Email</a>
+          </span>
+        </div>
+      </div>
 
-	<!-- Avatar row -->
-	<div style="width: 100%; display: flex; align-items: flex-start; justify-content: space-between;">
-		<img class="avatar" src="img/pfp.jpg" alt="Gabriel Freire Ushijima" />
-		<button id="theme-toggle" onclick="toggleTheme()" title="Toggle theme">
-			<svg id="icon-moon" width="20" height="20" fill="currentColor" viewBox="0 0 20 20">
-				<path d="M17.293 13.293A8 8 0 016.707 2.707a8.001 8.001 0 1010.586 10.586z"/>
-			</svg>
-			<svg id="icon-sun" width="20" height="20" fill="currentColor" viewBox="0 0 20 20" style="display:none;">
-				<path clip-rule="evenodd" d="M10 2a1 1 0 011 1v1a1 1 0 11-2 0V3a1 1 0 011-1zm4 8a4 4 0 11-8 0 4 4 0 018 0zm-.464 4.95l.707.707a1 1 0 001.414-1.414l-.707-.707a1 1 0 00-1.414 1.414zm2.12-10.607a1 1 0 010 1.414l-.706.707a1 1 0 11-1.414-1.414l.707-.707a1 1 0 011.414 0zM17 11a1 1 0 100-2h-1a1 1 0 100 2h1zm-7 4a1 1 0 011 1v1a1 1 0 11-2 0v-1a1 1 0 011-1zM5.05 6.464A1 1 0 106.465 5.05l-.708-.707a1 1 0 00-1.414 1.414l.707.707zm1.414 8.486l-.707.707a1 1 0 01-1.414-1.414l.707-.707a1 1 0 011.414 1.414zM4 11a1 1 0 100-2H3a1 1 0 000 2h1z" fill-rule="evenodd"/>
-			</svg>
-		</button>
-	</div>
+      <figure class="hero-figure">
+        <div class="plot" id="hero-plot">
+          <div class="plot-bar">
+            <span class="plot-title">tour.svg</span>
+            <span class="plot-readout" id="hero-readout" aria-live="polite">—</span>
+            <button class="plot-button" id="hero-shuffle" type="button">New instance</button>
+          </div>
+          <svg class="plot-svg" id="hero-svg" viewBox="0 0 600 440" role="img" aria-labelledby="hero-fig-caption">
+            <defs>
+              <pattern id="grid-minor" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" fill="none" class="grid-minor" /></pattern>
+              <pattern id="grid-major" width="100" height="100" patternUnits="userSpaceOnUse"><rect width="100" height="100" fill="url(#grid-minor)" /><path d="M100 0H0V100" fill="none" class="grid-major" /></pattern>
+            </defs>
+            <rect width="600" height="440" fill="url(#grid-major)" />
+            <g id="hero-polys"></g>
+            <polyline id="hero-path" class="tour" points="" />
+            <g id="hero-contacts"></g>
+            <g class="handle" id="handle-s" tabindex="0" role="slider" aria-label="Start point s, drag or use arrow keys">
+              <circle class="handle-hit" r="22" /><circle class="handle-dot handle-s" r="7.5" /><text class="handle-label" x="12" y="-12">s</text>
+            </g>
+            <g class="handle" id="handle-t" tabindex="0" role="slider" aria-label="End point t, drag or use arrow keys">
+              <circle class="handle-hit" r="22" /><circle class="handle-dot handle-t" r="7.5" /><text class="handle-label" x="12" y="-12">t</text>
+            </g>
+            <text class="drag-hint" id="drag-hint" x="0" y="0">drag me</text>
+          </svg>
+        </div>
+        <figcaption id="hero-fig-caption"><span class="fig-num">Fig. 1</span> Shortest path from <i>s</i> to <i>t</i> that touches every polygon in order <i>P</i><sub>1</sub>, …, <i>P</i><sub>k</sub>. Drag the endpoints — it is recomputed live by the same convex solver that runs my <a href="Visualizer/index.html">visualizer</a>.</figcaption>
+      </figure>
+    </section>
 
-	<!-- Name & title -->
-	<div style="width: 100%;">
-		<p style="font-weight: 500; font-size: 25px; color: var(--text);">Gabriel F. Ushijima</p>
-		<p style="font-family: 'JetBrains Mono', monospace; font-size: 0.94rem; color: var(--muted); margin-top: 3px;">CS Student · IME-USP</p>
-		<div style="display: flex; align-items: center; gap: 4px; margin-top: 28px;">
-			<svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" style="color: var(--muted); flex-shrink: 0;">
-				<path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/>
-				<circle cx="12" cy="9" r="2.5"/>
-			</svg>
-			<span style="font-size: 17px; color: var(--muted);">Brazil — São Paulo, SP</span>
-		</div>
-	</div>
+    <!-- Research -->
+    <section class="section" id="research" aria-labelledby="research-title">
+      <div class="shell">
+        <header class="section-head">
+          <h2 id="research-title">Research</h2>
+          <p class="section-meta">FAPESP 2025/13861-1 · IME-USP · Jul 2025 – present</p>
+        </header>
 
-	<!-- Nav -->
-	<nav style="display: flex; flex-direction: column; gap: 0.1rem; width: 100%;">
-		<a class="nav-link active" href="#about">
-			<svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg>
-			About
-		</a>
-		<a class="nav-link" href="#research">
-			<svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
-			Research
-		</a>
-		<a class="nav-link" href="#projects">
-			<svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
-			Projects
-		</a>
-		<a class="nav-link" href="#contact">
-			<svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
-			Contact
-		</a>
-	</nav>
+        <div class="research-intro">
+          <div class="prose">
+            <h3 class="research-title">The Touring Polygons Problem and the TSP with Neighborhoods</h3>
+            <p>Picture a drone that has to fly over fifty buildings on campus and come back where it started. It doesn't need to land on each one — passing over any part of the roof is enough. What's the shortest possible flight?</p>
+            <p>That's the <strong>Traveling Salesman Problem with Neighborhoods</strong> (TSPN): visit regions instead of points. Its building block is the <strong>Touring Polygons Problem</strong> (TPP), where the order is given. For convex polygons in a fixed order, Dror et al. (2003) showed the TPP can be solved exactly in polynomial time. Once the polygons can be non-convex, overlap, or be visited in any order, the problem becomes NP-hard.</p>
+            <p>My work is an exact solver for those hard cases. It splits each polygon into convex pieces, runs a fast <em>certified</em> convex solver on candidate sequences, and uses branch and bound with proven lower and upper bounds to discard most of the search space. "Solved" means the gap is closed — not just a good tour, but a proof that no shorter one exists.</p>
+          </div>
 
-</aside>
+          <figure class="usp-figure">
+            <div class="usp-frame">
+              <svg class="usp-svg" viewBox="196 34 448 412" role="img" aria-label="Closed tour through 51 regions of the USP campus, starting and ending near IME">
+<polygon points="316.6,253.4 315.8,258.4 318.2,258.7 317.8,261.1 327.3,262.7 326.5,268.8 324.1,268.3 324.6,264.6 319.9,263.9 318.6,271.2 323.5,271.9 323.8,269.9 326.2,270.3 325.9,272.1 333.2,273.2 335.3,258.8 333.2,258.4 334.6,248.8 332.2,248.5 331.9,250.8 329.5,250.5 329.9,248.2 327.3,247.8 326.1,255.0"/>
+<polygon points="340.5,274.8 349.5,276.0 350.3,270.6 348.7,270.4 351.6,252.5 344.1,251.2"/>
+<polygon points="344.2,245.6 344.6,242.3 338.2,241.4 338.3,241.0 336.7,240.7 336.6,241.1 331.2,240.2 331.2,239.7 329.8,239.5 329.7,240.0 323.1,239.0 322.7,241.4 323.7,241.5 323.5,242.4"/>
+<polygon points="315.8,301.0 314.7,307.8 313.1,307.6 312.1,314.2 310.3,313.9 310.6,310.4 311.0,310.3 312.1,302.6 313.5,301.8 313.6,300.5 310.7,299.9 307.6,300.0 304.9,300.6 302.0,302.0 307.6,312.4 308.3,312.0 308.6,312.4 308.7,314.4 313.6,315.4 312.8,321.2 343.5,325.9 344.2,320.6 346.0,320.8 347.2,312.8 345.4,312.5 346.4,305.7"/>
+<polygon points="377.0,270.1 368.6,285.8 394.8,299.8 403.1,284.0"/>
+<polygon points="413.2,284.8 420.8,309.4 422.1,309.0 429.8,294.6 429.3,293.2"/>
+<polygon points="387.3,314.9 385.1,318.9 419.7,337.1 421.7,333.2"/>
+<polygon points="460.1,352.5 463.4,346.2 459.5,344.2 458.4,346.3 456.1,345.0 457.1,342.9 455.2,341.8 457.4,337.5 465.7,342.0 467.9,337.5 459.7,333.3 460.7,331.1 469.2,335.6 471.6,331.1 463.1,326.7 464.1,324.6 472.6,329.1 475.0,324.9 466.4,320.4 467.5,318.1 476.0,322.7 478.3,318.6 469.7,314.0 468.6,316.1 457.8,310.4 456.8,312.5 465.3,316.9 464.2,319.1 455.8,314.7 454.7,316.7 463.1,321.2 462.0,323.4 453.4,319.0 452.3,321.1 460.9,325.5 459.8,327.7 451.1,323.1 450.0,325.4 458.6,330.0 456.6,334.2 443.5,327.4 440.1,333.8 453.0,340.7 450.8,344.8 457.3,348.3 456.2,350.4"/>
+<polygon points="499.2,356.8 503.5,348.4 505.6,349.5 513.6,334.0 509.4,331.8 502.7,344.9 500.7,343.9 505.4,335.0 502.8,333.6 498.3,342.5 496.6,341.7 503.2,328.8 498.4,326.4 491.0,341.0 488.9,339.9 489.8,338.2 487.6,337.1 483.2,345.7 481.1,344.6 484.5,338.1 482.0,336.8 477.5,345.5 484.3,348.9 486.4,344.7 488.3,345.7 486.1,350.0 490.6,352.3 491.7,350.2 493.8,351.3 492.7,353.5"/>
+<polygon points="511.1,349.0 505.1,360.4 516.2,366.2 520.8,357.6 522.5,358.6 519.0,365.3 524.0,368.0 527.3,361.7 528.9,362.6 525.6,368.7 530.5,371.3 538.8,355.8 533.5,352.9 530.0,359.5 528.8,358.7 532.2,352.3 527.1,349.6 523.7,355.7 519.7,353.7 520.6,352.2 523.0,353.5 525.8,348.4 520.4,345.4 516.8,352.1"/>
+<polygon points="557.6,362.0 555.2,366.4 554.7,366.1 551.1,372.9 551.8,373.2 549.4,377.8 576.1,391.7 578.5,387.3 579.2,387.7 582.7,381.1 582.0,380.8 584.4,376.1"/>
+<polygon points="602.0,354.9 613.3,360.8 618.4,351.5 607.1,345.5 607.5,344.1 607.4,342.6 606.7,341.3 605.6,340.4 604.2,339.9 602.6,340.0 601.3,340.8 600.5,341.9 576.0,328.8 571.0,338.0 595.5,351.3 593.0,355.9 599.5,359.5"/>
+<polygon points="466.4,234.4 466.6,234.5 465.6,236.3 465.4,236.2 460.3,246.0 464.2,248.2 469.4,238.4 469.2,238.3 470.2,236.5 470.5,236.5 483.8,211.4 483.6,211.2 479.7,209.3"/>
+<polygon points="479.9,226.0 486.2,229.2 487.4,227.0 486.5,226.6 487.2,225.2 488.1,225.7 491.3,219.8 484.9,216.6"/>
+<polygon points="495.1,221.0 505.4,226.5 495.2,245.6 492.1,244.1 496.2,236.4 491.2,233.8 484.7,246.1 489.6,248.7 491.6,245.1 494.7,246.7 488.9,257.6 478.5,252.0 477.4,254.2 490.7,261.3 496.3,250.9 497.0,251.2 504.7,236.7 503.9,236.3 509.6,225.9 496.1,218.8"/>
+<polygon points="442.0,217.5 452.3,208.0 454.4,210.2 457.2,207.6 455.1,205.4 459.7,201.1 456.9,198.1 452.3,202.4 441.9,191.3 439.2,193.8 441.0,195.8 432.2,212.8 435.7,214.6 440.1,206.3 441.5,206.9 442.4,205.3 441.0,204.6 444.0,198.9 445.4,200.5 444.2,201.6 445.5,203.0 446.7,201.8 449.6,205.0 447.3,207.1 446.1,205.9 444.8,207.1 445.9,208.4 439.2,214.6"/>
+<polygon points="420.1,188.6 418.1,187.6 413.8,195.8 413.2,195.6 412.1,197.8 409.5,198.6 410.5,201.7 411.2,205.0 414.5,203.9 416.3,200.4 416.0,200.3 417.1,198.2 417.8,198.0 418.1,197.4 418.2,196.8 418.0,196.5 422.4,188.1 420.8,187.3"/>
+<polygon points="407.1,193.9 403.2,191.8 395.4,206.4 399.4,208.4"/>
+<polygon points="390.8,224.6 392.9,220.5 391.7,219.9 393.2,216.9 390.5,215.6 391.3,214.3 393.9,215.6 394.9,213.6 392.3,212.3 392.4,212.0 381.0,206.0 388.1,192.8 397.7,197.8 401.8,190.2 407.3,184.0 408.3,184.6 410.4,180.7 396.5,173.4 394.5,177.4 406.6,183.7 400.9,189.8 397.3,196.9 396.6,196.6 397.2,195.5 394.6,194.2 398.2,187.4 395.8,186.1 395.6,186.6 394.0,185.7 393.8,186.2 370.9,174.1 367.6,180.4 377.2,185.5 376.9,186.1 371.1,183.1 364.2,196.3 369.7,199.4 369.6,199.8 358.2,193.8 354.8,200.1 367.0,206.7 366.3,208.2 365.9,207.9 365.5,208.7 365.1,208.6 365.1,208.8 364.4,208.4 363.3,210.3 364.2,210.8 364.0,211.2 362.4,210.3 362.9,209.4 363.1,209.5 363.8,208.0 362.4,207.3 361.1,209.7 357.6,207.8 357.3,208.3 355.9,207.7 353.8,211.7 364.9,217.5 367.0,213.5 364.3,212.0 364.7,211.2 366.8,212.3 368.0,210.2 366.9,209.5 368.1,207.3 379.4,213.2 377.5,217.0 378.7,217.6 380.7,213.9 383.5,215.4 382.3,217.8 382.6,218.3 382.0,219.3 386.9,221.9 386.7,222.4"/>
+<polygon points="292.8,184.8 294.4,181.7 291.1,179.8 291.6,178.5 295.1,180.3 295.8,179.1 296.1,179.3 294.6,182.1 296.5,183.1 298.9,176.7 299.2,176.8 299.7,175.8 298.4,175.1 296.6,178.3 296.3,178.2 296.9,177.2 293.3,175.4 294.4,173.3 297.9,175.1 298.8,173.5 299.4,173.8 300.2,172.2 296.2,170.0 296.6,169.3 298.0,170.0 298.9,168.6 294.4,166.2 293.5,167.6 295.8,168.9 295.4,169.6 287.7,165.7 287.3,166.5 286.5,166.1 285.3,168.4 293.7,172.9 292.5,175.0 284.1,170.5 282.3,173.6 291.0,178.2 290.3,179.4 281.9,174.9 280.2,178.3"/>
+<polygon points="300.6,174.4 298.0,179.2 306.7,183.8 305.9,185.3 305.0,185.0 303.2,185.1 301.7,185.6 300.1,186.4 299.0,187.7 298.1,189.2 297.8,190.7 297.8,192.6 298.3,194.2 299.4,195.7 300.6,196.8 302.2,197.6 303.9,197.8 305.6,197.7 307.5,197.1 308.9,195.9 310.1,194.4 310.6,192.7 310.8,190.9 310.3,189.1 309.5,187.7 308.2,186.3 308.8,184.9 316.9,189.2 319.4,184.3 318.9,183.8 312.4,180.2 312.2,180.5 311.4,180.1 312.0,179.0 315.2,180.6 316.3,178.5 325.1,183.2 325.3,182.8 336.6,188.7 338.0,186.2 314.7,173.7 315.4,172.2 325.1,177.3 328.4,171.1 306.8,159.7 303.6,165.9 313.2,171.0 312.3,172.5 295.7,163.7 294.4,166.2 301.2,169.9 301.2,170.5 307.7,173.9 306.5,176.1 309.5,177.6 308.9,178.7"/>
+<polygon points="319.6,184.0 312.2,198.3 315.9,200.1 318.8,194.4 327.2,198.8 326.3,200.7 319.6,197.3 317.6,201.1 328.0,206.5 330.4,201.7 328.7,200.8 330.5,197.2 333.7,199.0 335.0,196.4 331.6,194.7 333.1,192.0 324.8,187.6 325.1,186.9"/>
+<polygon points="329.8,147.4 346.0,117.4 338.2,113.2 339.8,110.2 347.2,114.1 352.9,103.6 353.6,102.3 359.6,105.4 361.8,101.4 351.1,95.7 349.0,99.8 348.3,101.0 334.4,93.6 328.5,104.5 335.9,108.3 334.4,110.8 327.5,107.2 311.3,137.5"/>
+<polygon points="340.5,63.8 350.5,69.1 363.2,45.3 353.2,40.0"/>
+<polygon points="351.3,84.6 365.5,92.1 378.2,68.3 364.2,60.8"/>
+<polygon points="377.0,91.6 384.2,95.3 385.4,93.1 388.2,94.5 386.5,97.6 392.4,100.8 393.9,97.9 402.7,102.5 401.5,104.8 416.4,112.7 434.0,79.8 419.0,71.9 418.4,72.9 401.0,63.7 401.5,62.7 394.3,59.0"/>
+<polygon points="431.8,95.7 431.5,95.8 429.4,100.2 429.8,100.6 423.8,112.1 423.2,111.7 422.2,113.5 439.1,122.3 439.1,122.5 441.7,123.9 449.2,109.7 466.1,118.6 466.7,117.4 467.5,117.8 473.6,106.4 490.0,115.0 483.6,127.3 484.1,127.6 483.9,128.0 494.5,133.7 500.9,121.6 500.6,121.4 502.4,118.5 454.4,92.7 437.7,84.1"/>
+<polygon points="412.1,173.6 416.2,175.4 423.3,160.2 419.2,158.4"/>
+<polygon points="460.9,194.1 463.3,189.7 460.1,187.9 460.8,186.7 464.0,188.4 464.7,187.1 461.6,185.1 462.4,183.9 465.5,185.9 468.4,181.7 466.6,180.5 468.2,178.1 466.9,177.2 471.7,170.3 463.5,164.7 458.7,171.5 457.5,170.7 455.9,173.1 451.4,170.1 448.5,174.3 455.3,178.9 454.1,180.6 450.0,178.0 449.1,179.3 453.2,181.9 452.2,183.7 445.7,180.2 443.3,184.6"/>
+<polygon points="277.8,270.6 278.1,267.6 290.3,269.0 290.7,265.4 287.2,265.0 287.5,262.0 291.0,262.3 291.4,258.7 277.0,257.2 276.9,258.5 276.3,258.5 276.4,255.2 277.7,255.3 277.8,253.7 289.7,254.6 290.1,250.4 278.1,249.2 278.0,250.7 277.2,250.8 277.2,249.3 275.5,249.2 275.3,253.4 276.9,253.4 276.9,254.3 275.6,254.2 275.2,259.5 276.7,259.6 276.1,265.4 274.2,265.1 274.4,263.1 274.1,263.0 274.2,261.9 272.6,261.7 272.9,258.9 272.1,258.8 272.3,257.6 259.2,256.2 259.3,254.6 257.3,254.4 257.3,255.1 254.5,254.9 254.2,259.2 258.7,259.4 258.5,261.1 245.6,259.9 245.6,261.2 238.2,260.6 238.2,260.4 236.5,260.3 236.4,263.7 271.2,267.2 271.3,266.3 272.1,266.3 272.1,266.9 273.8,267.1 273.9,266.0 276.0,266.1 275.6,270.4"/>
+<polygon points="272.5,294.9 272.8,292.1 266.9,291.4 267.2,288.7 273.2,289.4 273.4,286.5 223.2,281.1 222.9,284.2 229.2,284.9 229.0,287.2 222.6,286.6 222.3,289.7"/>
+<polygon points="282.3,296.1 282.5,294.8 282.9,294.9 283.1,293.5 280.9,293.3 281.5,288.4 277.8,287.9 277.6,289.5 278.3,289.6 278.3,290.0 277.4,289.9 277.3,290.4 275.7,290.3 275.1,295.1 277.1,295.4 277.2,294.4 279.0,294.5 278.9,295.7"/>
+<polygon points="225.6,295.5 224.9,302.5 236.6,303.7 235.1,319.1 236.4,319.1 236.2,321.6 237.2,321.7 236.5,328.6 243.1,329.3 243.7,321.9 237.2,321.3 237.7,317.4 236.7,317.2 238.0,303.9 242.8,304.4 242.5,307.5 247.3,307.9 247.3,309.3 248.1,309.3 247.9,311.3 250.7,311.5 250.6,313.5 255.7,314.0 256.0,309.0 249.1,308.4 249.2,307.1 246.4,306.9 246.6,304.6 256.4,305.5 257.0,298.7"/>
+<polygon points="244.5,323.2 244.2,326.3 248.4,326.7 248.1,330.3 253.5,330.8 254.1,324.7 268.2,326.2 268.9,319.5 264.1,319.0 264.2,318.1 262.4,317.9 262.4,318.7 254.3,317.9 254.2,318.9 253.7,318.9 253.3,322.6 248.3,322.1 248.3,322.5 246.9,322.3 246.8,323.4"/>
+<polygon points="254.5,331.0 255.3,331.1 255.2,331.9 241.5,330.4 241.4,331.7 236.8,331.3 236.6,333.1 258.4,335.4 258.0,340.0 257.4,340.0 257.4,339.0 257.1,338.9 257.3,337.1 255.6,336.9 255.2,340.6 257.9,340.8 257.8,342.7 261.6,343.1 261.6,343.3 262.2,343.4 262.0,345.3 265.8,345.7 265.8,345.5 266.8,345.5 266.8,345.8 270.6,346.2 271.0,342.0 271.3,342.0 271.5,339.2 272.5,339.3 271.8,346.3 278.1,347.0 279.4,334.4 273.1,333.7 272.9,334.4 272.1,334.3 272.1,333.6 268.1,333.2 267.7,336.8 267.3,336.7 267.1,338.4 266.5,338.4 267.1,333.0 265.4,332.8 265.5,332.1 269.9,332.6 270.2,330.3 254.7,328.7"/>
+<polygon points="218.8,305.6 218.0,305.6 218.1,304.9 216.1,304.8 215.4,312.0 207.8,311.2 207.5,314.2 209.1,314.3 208.5,319.6 210.9,319.8 210.8,321.1 213.4,321.3 213.8,316.2 220.3,317.0 219.6,323.6 222.0,323.8 222.7,317.1 233.6,318.3 233.9,315.6 217.2,313.9 217.9,307.9 222.2,308.0 222.4,305.2 218.8,304.5"/>
+<polygon points="205.7,328.7 209.1,329.0 209.3,328.2 209.9,328.2 209.3,333.2 214.2,333.6 215.3,323.6 209.8,323.0 210.2,320.1 206.7,319.7"/>
+<polygon points="470.0,372.2 494.1,384.9 499.4,375.0 475.3,362.3"/>
+<polygon points="468.6,388.5 465.5,387.1 468.7,380.9 468.0,380.5 469.2,378.4 467.1,377.2 461.3,388.0 464.3,389.5 464.9,388.3 467.8,389.9 464.6,396.1 477.5,403.0 485.4,388.3 472.4,381.4"/>
+<polygon points="497.2,381.7 505.8,386.2 508.9,380.3 500.5,376.0"/>
+<polygon points="486.5,395.4 499.8,402.4 499.1,403.7 485.9,396.8 483.7,400.8 496.9,407.8 496.0,409.4 482.7,402.3 480.4,406.5 493.8,413.6 493.0,415.0 479.6,407.9 477.5,411.9 490.9,419.0 489.9,420.7 476.6,413.6 474.5,417.5 487.8,424.6 486.9,426.4 473.7,419.4 470.7,424.9 484.0,431.9 483.2,433.5 469.8,426.4 467.8,430.2 471.5,432.2 471.7,432.0 481.2,437.0 482.4,434.9 484.3,435.8 485.2,434.7 485.9,432.8 499.5,440.0 502.4,434.6 488.8,427.3 489.7,425.7 503.4,433.0 505.6,429.0 491.8,421.7 492.6,420.2 506.3,427.6 508.5,423.3 494.8,416.1 495.4,414.9 508.9,422.1 511.3,417.7 497.7,410.5 498.5,409.2 512.0,416.4 514.2,412.1 500.8,404.9 501.5,403.5 514.8,410.5 517.9,404.8 504.7,397.7 504.3,396.3 502.7,396.8 489.5,389.9"/>
+<polygon points="505.0,390.7 553.0,416.2 558.3,406.2 510.2,380.7"/>
+<polygon points="601.9,332.1 605.2,325.9 593.4,319.8 594.0,318.5 608.5,326.2 609.5,324.2 603.9,321.2 604.9,319.3 605.7,319.7 606.5,318.1 605.8,317.7 607.9,313.7 597.6,308.3 598.5,306.5 581.1,297.2 580.0,299.3 585.6,302.3 576.8,318.8"/>
+<polygon points="448.9,250.7 439.8,267.6 440.2,272.3 441.7,275.2 444.7,277.7 474.7,294.6 478.5,296.0 482.5,295.2 487.0,290.2 494.6,274.9"/>
+<polygon points="498.4,174.2 496.9,176.9 501.7,179.7 500.8,181.4 496.1,178.7 494.4,181.5 507.9,188.9 509.4,186.1 504.5,183.4 505.5,181.6 510.5,184.2 511.9,181.3 506.2,178.3 506.5,177.7 512.3,180.7 512.6,180.1 514.7,180.8 514.3,181.6 515.8,182.2 516.3,181.2 518.2,181.9 517.7,182.7 528.0,188.1 530.2,184.0 519.9,178.6 518.5,180.9 517.0,180.2 527.2,161.0 535.8,165.4 535.1,166.5 531.9,164.9 530.1,168.2 537.2,171.8 532.5,181.0 535.9,182.7 542.4,170.2 535.9,167.0 537.2,164.8 543.8,168.4 545.4,165.6 540.6,162.9 541.3,161.2 539.5,160.2 539.7,159.6 540.9,160.2 543.8,154.8 547.1,156.5 544.0,162.0 547.4,163.8 548.3,162.0 547.7,161.6 551.2,155.2 544.7,151.7 544.0,153.1 542.4,152.2 543.0,150.8 536.4,147.4 532.2,155.8 539.2,159.4 538.9,160.0 537.7,159.3 536.7,161.1 531.8,158.4 530.3,161.2 536.4,164.4 535.8,165.1 527.3,160.6 534.7,146.6 533.1,145.8 532.2,147.5 531.3,147.0 531.9,145.8 516.3,137.7 513.9,142.3 529.5,150.4 531.1,147.4 532.0,147.9 526.2,159.1 523.9,157.9 524.6,156.2 518.6,152.9 517.8,154.7 516.2,153.8 517.1,152.2 510.9,148.8 508.7,153.2 514.4,156.2 512.9,158.8 515.4,160.2 516.8,157.6 522.5,160.6 523.5,158.3 525.9,159.6 514.9,180.5 504.9,175.8 504.1,177.2"/>
+<polygon points="544.3,226.5 546.8,221.6 545.6,221.1 548.4,215.9 543.7,213.5 544.4,212.2 543.1,211.6 543.4,211.3 541.7,210.5 540.9,212.0 539.1,211.0 540.4,208.7 549.4,213.4 551.4,209.6 542.1,204.6 543.8,201.5 541.4,200.1 542.5,198.4 551.9,203.4 550.1,206.8 553.1,208.5 556.6,201.5 544.0,194.9 536.9,207.8 534.4,206.5 536.7,202.2 528.8,198.2 530.5,194.7 531.3,194.9 531.7,194.0 531.1,193.7 531.6,192.7 536.4,195.2 536.8,194.4 537.5,194.7 538.3,193.1 537.6,192.8 538.1,191.9 529.9,187.6 523.6,199.3 521.5,199.6 515.9,196.7 518.0,192.6 524.1,195.8 525.9,192.3 516.4,187.2 510.6,198.4 519.8,203.1 521.5,200.1 523.8,199.8 530.4,203.3 529.1,205.6 533.6,208.1 534.2,207.1 539.1,209.8 538.7,211.0 534.2,219.7 537.8,221.6 537.2,222.8 538.6,223.4 539.1,222.4 543.8,224.8 543.1,225.9"/>
+<polygon points="479.6,204.4 490.3,210.2 492.6,205.8 494.8,206.9 492.5,211.2 503.2,216.9 505.7,212.1 507.7,213.3 505.2,218.1 516.0,223.8 521.8,213.0 510.9,207.4 508.4,212.2 506.3,211.1 508.9,206.2 498.1,200.6 495.3,205.9 493.2,204.7 496.1,199.3 485.2,193.6"/>
+<polygon points="393.9,224.4 385.6,239.4 425.5,260.2 433.6,245.3 415.0,235.4 417.2,231.9 431.3,239.4 433.4,235.8 419.4,228.2 420.9,225.9 434.7,233.2 436.9,229.2 439.4,224.8 424.9,217.2 411.9,210.2 410.9,212.2 406.5,210.0 406.7,209.6 407.1,209.5 407.6,208.1 406.3,207.6 405.4,209.4 403.4,208.4 396.8,220.7 401.6,223.0 408.0,211.7 410.5,212.9 403.9,225.7 415.6,231.9 414.1,234.8"/>
+<polygon points="376.4,148.1 375.3,150.2 382.1,153.7 383.2,151.7 384.4,152.2 383.2,154.7 389.4,158.1 394.3,149.1 396.9,150.4 392.5,159.1 396.4,161.0 401.0,152.0 394.4,148.6 397.9,142.3 398.9,142.8 396.4,147.6 402.1,150.5 404.8,145.4 398.0,142.0 398.4,141.2 405.0,144.3 412.3,130.3 407.0,127.6 399.9,141.4 398.6,140.8 405.6,127.7 389.2,119.0 376.9,142.0 383.5,145.5 388.0,136.9 391.7,138.8 384.6,152.1 382.7,151.4"/>
+<polygon points="622.0,297.5 623.6,294.7 622.2,294.0 624.7,289.1 621.9,287.6 622.6,286.1 619.1,284.3 618.4,285.8 614.1,283.5 611.1,289.2 608.4,287.8 607.5,289.5 607.0,289.1 616.2,271.7 620.4,273.9 617.6,279.1 626.5,283.8 628.7,279.2 629.7,279.7 634.3,270.9 624.7,265.7 620.5,273.6 616.3,271.4 616.5,271.1 617.2,271.5 618.2,269.4 600.8,260.1 599.8,262.3 602.5,263.6 601.7,265.3 597.2,262.9 590.3,276.1 603.4,282.9 607.8,274.4 609.2,275.1 608.9,275.8 610.6,276.7 612.5,272.9 610.9,272.1 610.6,272.6 609.2,271.8 611.1,268.3 614.1,269.9 613.4,271.3 614.9,272.1 615.7,270.7 616.1,270.9 606.4,289.5 607.4,289.9"/>
+<polygon points="305.5,78.4 315.1,83.2 311.4,90.3 301.9,85.6"/>
+<polyline class="route" pathLength="1" points="335.9,259.9 290.3,269.0 277.8,287.9 215.3,323.6 254.7,328.7 387.3,314.9 394.8,299.8 416.3,294.7 457.8,285.1 477.5,345.5 485.4,388.3 489.5,389.9 510.2,380.7 530.5,371.3 557.6,362.0 571.0,338.0 590.3,276.1 507.9,188.9 496.1,218.8 485.0,216.6 460.9,194.1 412.6,210.6 411.2,205.0 407.1,193.9 412.1,173.6 412.3,130.3 422.2,113.5 350.5,69.1 311.4,90.3 311.3,137.5 300.2,172.2 343.9,252.2 335.9,259.9"/>
+<circle class="end" cx="335.95" cy="259.87" r="7" />
+</svg>
+            </div>
+            <figcaption><span class="fig-num">Fig. 2</span> Shortest closed tour touching 51 buildings of the USP campus, starting and ending at IME. Interactive version in my <a href="https://yushipy.github.io/TouringPolygons/apps/siicusp34/" target="_blank" rel="noopener">SIICUSP 34 presentation</a>.</figcaption>
+          </figure>
+        </div>
 
-<!-- ─── MAIN ──────────────────────────────────────────── -->
-<main id="main">
+        <div class="results">
+          <div class="results-head">
+            <h3>Results against the state of the art</h3>
+            <p>Compared with the solver of <a href="https://doi.org/10.4230/LIPIcs.SoCG.2026.46" target="_blank" rel="noopener">Fekete et al. (SoCG 2026)</a> on their own 558 benchmark instances.</p>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr><th scope="col">Problem</th><th scope="col" class="num">Mine</th><th scope="col" class="num">Fekete et al.</th><th scope="col" class="num">Speed-up</th></tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row">TSPN <span>closed tour, free order · 300 s, 1 thread, side by side</span></th>
+                  <td class="num"><strong>557</strong><small>/558</small></td>
+                  <td class="num ref">536<small>/558</small></td>
+                  <td class="num"><strong>41×</strong><span>geometric mean; faster on 535 of 536 shared</span></td>
+                </tr>
+                <tr>
+                  <th scope="row">TPP <span>free order, fixed endpoints</span></th>
+                  <td class="num"><strong>558</strong><small>/558</small></td>
+                  <td class="num ref">553<small>/558</small></td>
+                  <td class="num"><strong>65×</strong><span>geometric mean; 8.7× to 2,302×</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="footnote">In the TPP row the reference timings come from a separate run on the same machine, not side by side. On a separate collection of 235 TSPN instances, 229 were certified optimal to a 10<sup>−6</sup> relative gap. Full protocols and caveats are in the <a href="https://github.com/YushiPy/TouringPolygons/blob/main/benchmarks/results-saved/README.md" target="_blank" rel="noopener">benchmark notes</a>.</p>
+        </div>
 
-	<!-- About -->
-	<section class="section" id="about">
-		
-		<p class="section-title">about</p>
-		
-		<p style="line-height: 1.8; color: var(--text); margin-bottom: 1rem;">
-			Third-year Computer Science student at <strong>IME-USP</strong>.
-			I'm interested in algorithms, computational geometry, mathematical optimization, and software that makes abstract ideas useful and interactive.
-		</p>
+        <div class="research-lower">
+          <div class="pipeline">
+            <h3>How the solver is put together</h3>
+            <ol>
+              <li><code>tpp_geometry</code><p>Shared geometric primitives.</p></li>
+              <li><code>tpp_convex</code><p>Fixed-order paths and cycles through convex polygons, built on the last-step maps of Dror et al. and extended to intersecting polygons. Bounds <i>L</i> ≤ OPT ≤ <i>U</i> are proven with interval arithmetic, with an exact rational path and KKT certificate as fallback.</p></li>
+              <li><code>optimal_convex_partition</code><p>Optimal convex decomposition of simple polygons — my own implementation, no CGAL.</p></li>
+              <li><code>tpp_nonconvex</code><p>Branch and bound over the pieces, for fixed-order TPP, free-order TPP and the TSPN.</p></li>
+            </ol>
+            <p class="pipeline-stack">C++23 · OpenMP · Python benchmark tooling · interval &amp; rational arithmetic</p>
+            <h3 class="milestones-title">Timeline</h3>
+            <ul class="milestones">
+              <li><span>Jul 2025</span>Started with Prof. Birgin; implemented the convex algorithm of Dror et al.</li>
+              <li><span>2025</span>Presented at SIICUSP 33.</li>
+              <li><span>Apr 2026</span>FAPESP scholarship begins.</li>
+              <li><span>2026</span>Non-convex and free-order solver; presented at SIICUSP 34.</li>
+              <li><span>Oct 2026</span>Exact TSPN: 557 of 558 benchmark instances.</li>
+            </ul>
+          </div>
 
-		<p style="line-height: 1.8; color: var(--muted); margin-bottom: 1rem;">
-			My research focuses on the <em>Touring Polygons Problem</em>, a generalization of the Traveling Salesman Problem in which a route visits polygonal regions in any order.
-			I'm developing an exact solver for its non-convex case, combining computational geometry and optimization with rational arithmetic.
-		</p>
+          <aside class="research-side">
+            <figure class="photo">
+              <img src="img/siicusp34-talk.jpg" alt="Gabriel presenting the title slide 'Algoritmos Exatos para o Problema de Visita de Polígonos' at SIICUSP 34, with Prof. Birgin seated at the table" width="1182" height="665" loading="lazy" />
+              <figcaption>Opening the talk at SIICUSP 34, 2026.</figcaption>
+            </figure>
+            <div class="photo-pair">
+              <figure class="photo">
+                <img src="img/siicusp34-poster.jpg" alt="Gabriel standing next to his SIICUSP 34 poster" width="1182" height="665" loading="lazy" />
+                <figcaption>The poster, SIICUSP 34.</figcaption>
+              </figure>
+              <figure class="photo">
+                <img src="img/SIICUSP.jpg" alt="Gabriel presenting the Touring Polygons Problem in a lecture hall at SIICUSP 33" width="960" height="540" loading="lazy" />
+                <figcaption>A year earlier, SIICUSP 33.</figcaption>
+              </figure>
+            </div>
+            <div class="link-list">
+              <a href="https://github.com/YushiPy/TouringPolygons" target="_blank" rel="noopener">Source code <span aria-hidden="true">↗</span></a>
+              <a href="https://yushipy.github.io/TouringPolygons/apps/siicusp34/" target="_blank" rel="noopener">SIICUSP 34 interactive presentation <span aria-hidden="true">↗</span></a>
+              <a href="Visualizer/index.html">TPP visualizer <span aria-hidden="true">→</span></a>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
 
-		<p style="line-height: 1.8; color: var(--muted); margin-bottom: 1.5rem;">
-			I'm also interested in data-driven work in quantitative finance. Alongside research, I've built a rainfall-driven strategy study for B3 agribusiness stocks and enjoy making technical ideas tangible through visualizers, games, and interactive simulations.
-		</p>
-		<span class="tag">Computational Geometry</span>
-		<span class="tag">Optimization</span>
-		<span class="tag">Competitive Programming</span>
-		<span class="tag">Game Development</span>
-		<span class="tag">Programming Languages</span>
-		<span class="tag">Algorithms</span>
-		<span class="tag">Scientific Computing</span>
-		<span class="tag">Quantitative Finance</span>
-		<span class="tag">Python</span>
-		<span class="tag">C++</span>
-	</section>
+    <!-- Projects -->
+    <section class="section" id="projects" aria-labelledby="projects-title">
+      <div class="shell">
+        <header class="section-head">
+          <h2 id="projects-title">Projects</h2>
+          <p class="section-meta">Things I built, mostly with other people</p>
+        </header>
 
-	<!-- Research -->
-	<section class="section" id="research">
-		<p class="section-title">research</p>
+        <article class="project">
+          <a class="project-media media-shot" href="Visualizer/index.html" aria-label="Open the Touring Polygons visualizer">
+            <img src="img/TSPN.jpg" alt="The visualizer showing polygons shaped like the letters T, S, P and N with the shortest path drawn through them" width="960" height="546" loading="lazy" />
+          </a>
+          <div class="project-body">
+            <p class="project-meta"><span>2025 – 2026</span><span>Research tool · solo</span></p>
+            <h3>Touring Polygons Visualizer</h3>
+            <p>A browser canvas for drawing sequences of polygons and watching the shortest visiting path update as you drag things around. Panning, zoom, snapping, vertex insertion, multi-select, saved drawings and a last-step-map overlay. I use it to debug the solvers and to explain the problem in talks — the screenshot above is the kind of thing I make when I should be doing something else.</p>
+            <ul class="tags"><li>JavaScript</li><li>Canvas</li><li>Computational geometry</li></ul>
+            <div class="project-links"><a href="Visualizer/index.html">Open it →</a><a href="Visualizer/tpp-info.html">How it works →</a></div>
+          </div>
+        </article>
 
-		<div class="project-card">
-			<div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 1rem; flex-wrap: wrap; margin-bottom: 0.75rem;">
-				<div>
-					<p style="font-weight: 500; font-size: 1.5rem; color: var(--text); margin-bottom: 0.25rem;">Touring Polygons Problem</p>
-					<p style="font-family: 'JetBrains Mono', monospace; font-size: 0.84rem; color: var(--muted);">Undergraduate Research · Jul 2025 – present · FAPESP scholarship since Apr 2026</p>
-				</div>
-				<div style="display: flex; flex-wrap: wrap; gap: 0.9rem;">
-					<a href="https://github.com/YushiPy/TouringPolygons" target="_blank" rel="noopener noreferrer" class="link" style="font-family: 'JetBrains Mono', monospace; font-size: 0.76rem; flex-shrink: 0;">↗ GitHub</a>
-					<a href="https://yushipy.github.io/TouringPolygons/apps/siicusp34/" target="_blank" rel="noopener noreferrer" class="link" style="font-family: 'JetBrains Mono', monospace; font-size: 0.76rem; flex-shrink: 0;">↗ SIICUSP 34</a>
-				</div>
-			</div>
-			<p style="line-height: 1.7; color: var(--muted); margin-bottom: 1rem;">
-				I'm developing an exact solver for the free-order, non-convex Touring Polygons Problem, a TSP generalization where a route visits polygonal regions in any order. The solver uses rational arithmetic and has no external-library dependencies.
-				Against <a class="link" href="https://doi.org/10.4230/LIPIcs.SoCG.2026.46" target="_blank" rel="noopener noreferrer">Fekete et al. (2026)</a>, it achieved a 5.11× median speedup across 550 shared benchmark cases. With a six-hour per-instance limit, it completed all 558 cases, while the reference solver completed 550.
-			</p>
-			<p style="line-height: 1.7; color: var(--muted); margin-bottom: 1rem;">
-				The <a class="link" href="https://yushipy.github.io/TouringPolygons/apps/siicusp34/" target="_blank" rel="noopener noreferrer">SIICUSP 34 presentation site</a> includes interactive instances, a challenge, a simulation, and benchmark results.
-			</p>
-			<img class="card-img" src="img/SIICUSP.jpg" alt="SIICUSP 34 presentation" onclick="openOverlay(this)" />
-			<div style="display: flex; flex-wrap: wrap; gap: 0.5rem;">
-				<span class="tag">Computational Geometry</span>
-				<span class="tag">Exact Algorithms</span>
-				<span class="tag">Rational Arithmetic</span>
-				<span class="tag">C++</span>
-			</div>
-		</div>
+        <article class="project">
+          <div class="project-media media-drawn seriema-art" aria-hidden="true">
+            <p class="art-eyebrow">do canto à carteira</p>
+            <ol class="flow">
+              <li>rainfall<small>per grid cell</small></li>
+              <li>municipality<small>× crop calendar</small></li>
+              <li>company exposure</li>
+              <li>long / short<small>executed D+1</small></li>
+            </ol>
+            <p class="art-foot">Every observation stamped with the date it became public.</p>
+          </div>
+          <div class="project-body">
+            <p class="project-meta"><span>2026</span><span>Desafio Quant AI · Itaú Asset · team of 3</span></p>
+            <h3>SERIEMA <span class="badge">top 5%</span></h3>
+            <p>Rain changes the harvest before it changes the official crop report. We tested whether local rainfall, mapped onto producing municipalities, could anticipate CONAB revisions and be traded on B3 agribusiness stocks. The pipeline is strictly point-in-time, hypotheses were declared before a single holdout run, and when the original thesis turned out anti-predictive in development we recorded it as falsified instead of quietly flipping the sign.</p>
+            <ul class="tags"><li>Python</li><li>Backtesting</li><li>Point-in-time data</li><li>Permutation tests</li></ul>
+            <div class="project-links"><a href="https://github.com/out-of-sample/Quant-AI-Itau-2026" target="_blank" rel="noopener">Repository &amp; report ↗</a></div>
+          </div>
+        </article>
 
-		<div class="project-card">
-			<p style="font-weight: 500; font-size: 1.5rem; color: var(--text); margin-bottom: 0.25rem;">Teaching Assistant — Nonlinear Optimization</p>
-			<p style="font-family: 'JetBrains Mono', monospace; font-size: 0.84rem; color: var(--muted); margin-bottom: 0.75rem;">IME-USP</p>
-			<p style="line-height: 1.7; color: var(--muted);">
-				Assisting students in the Nonlinear Optimization course at IME-USP. Topics include:
-				unconstrained optimization (Cauchy, Newton, Quasi-Newton methods), globalization strategies
-				(line search, trust regions), and constrained optimization with equality and inequality constraints
-				(active set methods, optimality conditions, penalty methods).
-			</p>
-		</div>
-	</section>
+        <article class="project">
+          <div class="project-media media-drawn coup-art" aria-hidden="true">
+            <div class="cards">
+              <span class="card c1">Duke</span><span class="card c2">Assassin</span><span class="card c3">Captain</span><span class="card c4">Ambassador</span><span class="card c5">Contessa</span>
+            </div>
+            <p class="log"><span>Player 3</span> claims Duke, takes 3 coins<br /><span>You</span> challenge<br /><span>Player 3</span> reveals… Captain. Loses an influence.</p>
+          </div>
+          <div class="project-body">
+            <p class="project-meta"><span>2026</span><span>MAC0350 · team of 4</span></p>
+            <h3>Coup Online</h3>
+            <p>A browser version of the bluffing card game Coup, including the Reformation expansion. I built most of the frontend and the client–server layer: the lobby with live ready states and host controls over WebSockets, and the engine for player interactions — actions, challenges, blocks and lost influence. We played full matches with friends on laptops and phones.</p>
+            <ul class="tags"><li>JavaScript</li><li>WebSockets</li><li>FastAPI</li><li>SQLite</li><li>WebGL</li></ul>
+            <div class="project-links"><a href="https://github.com/lucas-santt/coup-online" target="_blank" rel="noopener">Repository ↗</a></div>
+          </div>
+        </article>
 
-	<!-- Projects -->
-	<section class="section" id="projects">
-		<p class="section-title">projects</p>
+        <article class="project">
+          <a class="project-media media-shot media-dark" href="https://gitlab.com/uspgamedev/treinamento/2024-1-portal-2d" target="_blank" rel="noopener" aria-label="Portal 2D on GitLab">
+            <img src="img/Portal2D.jpg" alt="Pixel-art level from Portal 2D with a portal on the wall and an enemy below" width="960" height="624" loading="lazy" />
+          </a>
+          <div class="project-body">
+            <p class="project-meta"><span>2024</span><span>USPGameDev · project lead, team of 4</span></p>
+            <h3>Portal 2D</h3>
+            <p>A side-on take on Portal, made over four months in USP's game development group. I led the team and wrote most of the game: player movement states, portal casting, physics interactions through portals, the levels, menus and enemies. My teammates did the art and audio. It ships with two playable levels.</p>
+            <ul class="tags"><li>Godot 4</li><li>GDScript</li><li>Team lead</li></ul>
+            <div class="project-links"><a href="https://gitlab.com/uspgamedev/treinamento/2024-1-portal-2d" target="_blank" rel="noopener">Repository ↗</a></div>
+          </div>
+        </article>
 
-		<div class="project-card">
-			<div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 1rem; flex-wrap: wrap; margin-bottom: 0.75rem;">
-				<p style="font-weight: 500; font-size: 1.5rem; color: var(--text);">SERIEMA — Quant AI Itaú Asset 2026</p>
-				<a href="https://github.com/out-of-sample/Quant-AI-Itau-2026" target="_blank" rel="noopener noreferrer" class="link" style="font-family: 'JetBrains Mono', monospace; font-size: 0.76rem; flex-shrink: 0;">↗ GitHub</a>
-			</div>
-			<p style="line-height: 1.7; color: var(--muted); margin-bottom: 1rem;">
-				Developed and backtested a point-in-time, rainfall-driven long/short strategy for B3 agribusiness stocks, testing whether local weather could anticipate CONAB crop-estimate revisions. Our team ranked among the top 5% in the challenge; the certificate is available on <a class="link" href="https://www.linkedin.com/in/gabriel-ushijima-389332358/" target="_blank" rel="noopener noreferrer">LinkedIn</a>.
-			</p>
-			<div style="display: flex; flex-wrap: wrap; gap: 0.5rem;">
-				<span class="tag">Quantitative Finance</span>
-				<span class="tag">Python</span>
-				<span class="tag">Backtesting</span>
-				<span class="tag">Financial Data</span>
-			</div>
-		</div>
+        <article class="project">
+          <div class="project-media media-drawn chat-art" aria-hidden="true">
+            <div class="phone">
+              <p class="msg in">Oi! Quero comprar minha casa, mas trabalho sem carteira assinada. Consigo?</p>
+              <p class="msg out">Consegue sim. Pelo Minha Casa Minha Vida, renda informal pode ser comprovada. Me manda uma foto do seu RG que eu já começo seu dossiê 📄</p>
+              <p class="msg in doc">IMG_0412.jpg</p>
+              <p class="msg out">Pronto: nome, CPF e data de nascimento preenchidos. Faltam 3 documentos.</p>
+            </div>
+          </div>
+          <div class="project-body">
+            <p class="project-meta"><span>Apr 2026</span><span>Hackathon prototype</span></p>
+            <h3>Morad.IA</h3>
+            <p>Built in a weekend at the AI for Social Impact hackathon run by Google DeepMind and AI Tinkerers São Paulo. A WhatsApp assistant that walks informal and low-income workers through the paperwork of buying a home under Minha Casa Minha Vida. I turned the regulatory PDFs into a ChromaDB knowledge base, wrote the retrieval and the Gemini-based extraction for documents like ID cards and payslips, and worked on the user dossier: eligibility rules, document checklist and financing simulation.</p>
+            <ul class="tags"><li>Python</li><li>LangGraph</li><li>RAG · ChromaDB</li><li>Gemini</li><li>Twilio</li></ul>
+            <div class="project-links"><a href="https://github.com/Morad-IA/Morad.IA" target="_blank" rel="noopener">Repository ↗</a></div>
+          </div>
+        </article>
 
-		<div class="project-card">
-			<div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 1rem; flex-wrap: wrap; margin-bottom: 0.75rem;">
-				<p style="font-weight: 500; font-size: 1.5rem; color: var(--text);">Touring Polygons — Interactive Visualizer</p>
-				<!-- Replace # with your actual demo link -->
-				<a href="Visualizer/index.html" class="link" style="font-family: 'JetBrains Mono', monospace; font-size: 0.76rem; flex-shrink: 0;">↗ open demo</a>
-			</div>
-			<p style="line-height: 1.7; color: var(--muted); margin-bottom: 1rem;">
-				An interactive web visualizer for the Touring Polygons Problem. Draw a sequence of polygons
-				on a canvas and watch the shortest visiting path computed in real time — bridging research
-				and intuition through live geometric feedback. Built with Python/FastAPI and JavaScript.
-			</p>
-			<img class="card-img" src="img/TPP.jpg" alt="Touring Polygons visualizer" onclick="openOverlay(this)" />
-			<div style="display: flex; flex-wrap: wrap; gap: 0.5rem;">
-				<span class="tag">Python</span>
-				<span class="tag">FastAPI</span>
-				<span class="tag">JavaScript</span>
-				<span class="tag">Computational Geometry</span>
-			</div>
-		</div>
+        <article class="project">
+          <div class="project-media media-pair">
+            <img src="img/DungeonCrawler-1.jpg" alt="Two armored robots walking down a torch-lit stone corridor" width="960" height="540" loading="lazy" />
+            <img src="img/DungeonCrawler-2.jpg" alt="Another scene from the dungeon crawler" width="640" height="640" loading="lazy" />
+          </div>
+          <div class="project-body">
+            <p class="project-meta"><span>2025</span><span>Course project · Poli-USP</span></p>
+            <h3>Futuristic Dungeon Crawler</h3>
+            <p>A 3D dungeon crawler in Unreal Engine: level design and map building, modelled and sourced assets, combat, player interaction and enemy behaviour. No public repository — Unreal projects don't fit well on GitHub — so these screenshots are what's left to show.</p>
+            <ul class="tags"><li>Unreal Engine</li><li>Level design</li><li>Enemy AI</li></ul>
+          </div>
+        </article>
 
-		<div class="project-card">
-			<div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 1rem; flex-wrap: wrap; margin-bottom: 0.75rem;">
-				<p style="font-weight: 500; font-size: 1.5rem; color: var(--text);">Portal 2D</p>
-				<span class="tag" style="flex-shrink: 0;">Project Lead</span>
-			</div>
-			<p style="line-height: 1.7; color: var(--muted); margin-bottom: 1rem;">
-				2D recreation of Portal built in Godot over 4 months as part of a USP extension group.
-				Led the project as main developer — handling core mechanics, portal physics, and team coordination.
-			</p>
-			<img class="card-img" src="img/Portal2D.jpg" alt="Portal 2D" onclick="openOverlay(this)" />
-			<div style="display: flex; flex-wrap: wrap; gap: 0.5rem;">
-				<span class="tag">Godot</span>
-				<span class="tag">GDScript</span>
-				<span class="tag">Team Leadership</span>
-				<span class="tag">Game Design</span>
-			</div>
-		</div>
+        <div class="also">
+          <h3>Smaller things</h3>
+          <ul>
+            <li><strong>A compiler to Brainfuck</strong> for an assembly-like language with symbols and higher-level instructions. Mostly to see if it could be done.</li>
+            <li><strong>A tiny 3D renderer</strong> in C++ and SDL3: perspective projection, wireframes, z-buffering.</li>
+            <li><strong>Codewars</strong> — ranked 106th globally and 40th in Python. <a href="https://www.codewars.com/users/Yushi.py" target="_blank" rel="noopener">Profile ↗</a></li>
+            <li><strong>Everything else</strong> lives on <a href="https://github.com/YushiPy" target="_blank" rel="noopener">GitHub ↗</a></li>
+          </ul>
+        </div>
+      </div>
+    </section>
 
-		<div class="project-card">
-			<div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 1rem; flex-wrap: wrap; margin-bottom: 0.75rem;">
-				<p style="font-weight: 500; font-size: 1.5rem; color: var(--text);">Futuristic Dungeon Crawler</p>
-				<span class="tag" style="flex-shrink: 0;">Unreal Engine</span>
-			</div>
-			<p style="line-height: 1.7; color: var(--muted); margin-bottom: 1rem;">
-				3D dungeon crawler developed in Unreal Engine as part of a university course.
-				Handled 3D modeling, asset sourcing, map building, enemy AI behavior, and combat systems.
-			</p>
-			<img class="card-img" src="img/DungeonCrawler-1.jpg" alt="Dungeon Crawler" onclick="openOverlay(this)" />
-			<div style="display: flex; flex-wrap: wrap; gap: 0.5rem;">
-				<span class="tag">Unreal Engine</span>
-				<span class="tag">3D Modeling</span>
-				<span class="tag">AI Behavior</span>
-				<span class="tag">Computer Graphics</span>
-			</div>
-		</div>
-	</section>
+    <!-- Teaching -->
+    <section class="section" id="teaching" aria-labelledby="teaching-title">
+      <div class="shell">
+        <header class="section-head">
+          <h2 id="teaching-title">Teaching &amp; volunteering</h2>
+        </header>
+        <div class="teach-grid">
+          <article class="teach">
+            <p class="project-meta"><span>Mar – Jul 2026</span><span>IME-USP</span></p>
+            <h3>Teaching assistant, Nonlinear Optimization</h3>
+            <p>Weekly two-hour sessions for a class of about 20, helping with exercises and implementation: Newton and quasi-Newton methods, line search, trust regions, optimality conditions and penalty methods.</p>
+            <a href="https://www.ime.usp.br/~egbirgin/courses/2026/mac427/" target="_blank" rel="noopener">Course page ↗</a>
+          </article>
+          <article class="teach">
+            <p class="project-meta"><span>Mar – Jun 2026</span><span>E.E. Ibrahim Nobre, São Paulo</span></p>
+            <h3>Volunteer mathematics tutor</h3>
+            <p><strong>102 hours over 34 visits</strong> to a public high school, working mostly with the catch-up classes: fractions, negative numbers, percentages, equations, reading word problems. Money, debt and discounts turned out to be the examples that worked.</p>
+          </article>
+        </div>
+      </div>
+    </section>
 
-	<!-- Contact -->
-	<section class="section" id="contact">
-		<p class="section-title">contact</p>
-		<div class="project-card">
-			<a href="mailto:gabriel_ushijima@usp.br" class="link" style="display: flex; align-items: center; gap: 0.5rem; margin-bottom: 0.85rem;">
-				<svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
-				gabriel_ushijima@usp.br
-			</a>
-			<a href="https://github.com/YushiPy" target="_blank" class="link" style="display: flex; align-items: center; gap: 0.5rem; margin-bottom: 0.85rem;">
-				<svg width="15" height="15" fill="currentColor" viewBox="0 0 24 24"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.3 3.44 9.8 8.2 11.38.6.11.82-.26.82-.58v-2.03c-3.34.73-4.04-1.61-4.04-1.61-.54-1.38-1.33-1.75-1.33-1.75-1.09-.74.08-.73.08-.73 1.2.08 1.84 1.24 1.84 1.24 1.07 1.83 2.8 1.3 3.49 1 .11-.78.42-1.3.76-1.6-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.12-.3-.54-1.52.12-3.18 0 0 1.01-.32 3.3 1.23a11.5 11.5 0 0 1 3-.4c1.02 0 2.04.13 3 .4 2.28-1.55 3.29-1.23 3.29-1.23.66 1.66.24 2.88.12 3.18.77.84 1.24 1.91 1.24 3.22 0 4.61-2.81 5.63-5.48 5.92.43.37.81 1.1.81 2.22v3.29c0 .32.22.7.82.58C20.56 21.8 24 17.3 24 12c0-6.63-5.37-12-12-12z"/></svg>
-				github.com/YushiPy
-			</a>
-			<a href="https://www.linkedin.com/in/gabriel-ushijima-389332358/" target="_blank" class="link" style="display: flex; align-items: center; gap: 0.5rem;">
-				<svg width="15" height="15" fill="currentColor" viewBox="0 0 24 24"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
-				LinkedIn
-			</a>
-		</div>
-	</section>
+    <!-- About -->
+    <section class="section" id="about" aria-labelledby="about-title">
+      <div class="shell about">
+        <figure class="portrait">
+          <img src="img/portrait.jpg" alt="Gabriel speaking with a microphone during his SIICUSP 34 talk" width="665" height="831" loading="lazy" />
+        </figure>
+        <div class="about-text">
+          <h2 id="about-title">About</h2>
+          <p>I'm in my third year of Computer Science at IME-USP, with a 9.3/10 GPA (10th of 82). Most of what I build sits somewhere between math and software. A solver has to be correct, but I also want people to be able to watch what it's doing — which is why almost everything on this page has some visual, interactive side to it.</p>
+          <p>Outside research I solve too many Codewars katas, make games with friends, and, as my GitHub bio puts it, code instead of sleeping. I speak Portuguese natively and English fluently.</p>
 
-	<footer style="font-family: 'JetBrains Mono', monospace; font-size: 0.72rem; color: var(--muted); padding-top: 2rem; border-top: 1px solid var(--border);">
-		Gabriel Freire Ushijima · IME-USP · São Paulo
-	</footer>
+          <div class="about-cols">
+            <div>
+              <h3>Distinctions</h3>
+              <ul class="plain">
+                <li>Top 5%, Desafio Quant AI Itaú Asset <span>2026</span></li>
+                <li>2nd place, USP Integration Bee <span>2024</span></li>
+                <li>2nd place, internal USP programming contest <span>2024</span></li>
+                <li>Silver medal, Brazilian Physics Olympiad <span>2023</span></li>
+                <li>Bronze medal, OBMEP <span>2023</span></li>
+                <li>Gold medal, Kangaroo Math Brazil <span>2023</span></li>
+              </ul>
+            </div>
+            <div>
+              <h3>Tools</h3>
+              <dl class="tools">
+                <dt>Languages</dt><dd>C++, Python, C, JavaScript, SQL, Java</dd>
+                <dt>Methods</dt><dd>Computational geometry, branch and bound, nonlinear optimization, LP / MILP</dd>
+                <dt>Software</dt><dd>CMake, Git, FastAPI, WebSockets, Godot, Unreal, LangGraph</dd>
+              </dl>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
 
-</main>
+    <!-- Contact -->
+    <section class="contact" id="contact" aria-labelledby="contact-title">
+      <div class="shell contact-inner">
+        <div>
+          <h2 id="contact-title">Get in touch</h2>
+          <p>I'm happy to talk about research, internships, or a polygon problem you can't stop thinking about.</p>
+          <a class="contact-mail" href="mailto:gabrielushijima@gmail.com">gabrielushijima@gmail.com</a>
+        </div>
+        <ul class="contact-links">
+          <li><a href="https://github.com/YushiPy" target="_blank" rel="noopener"><span>GitHub</span><span>YushiPy ↗</span></a></li>
+          <li><a href="https://www.linkedin.com/in/gabriel-ushijima-389332358/" target="_blank" rel="noopener"><span>LinkedIn</span><span>gabriel-ushijima ↗</span></a></li>
+          <li><a href="https://orcid.org/0009-0009-0636-4183" target="_blank" rel="noopener"><span>ORCID</span><span>0009-0009-0636-4183 ↗</span></a></li>
+          <li><a href="https://wwws.cnpq.br/cvlattesweb/PKG_MENU.menu?f_cod=FD3E59B2B51D36851D8947CB0D08045C" target="_blank" rel="noopener"><span>Lattes</span><span>CNPq ↗</span></a></li>
+          <li><a href="cv/gabriel_ushijima_cv_en.pdf"><span>CV</span><span>English · PDF</span></a></li>
+          <li><a href="cv/gabriel_ushijima_cv_pt.pdf"><span>Currículo</span><span>Português · PDF</span></a></li>
+        </ul>
+      </div>
+    </section>
+  </main>
 
-<script>
-	// Always start at top on load/refresh
-	history.scrollRestoration = 'manual'
-	window.scrollTo(0, 0)
+  <footer class="site-footer">
+    <div class="shell footer-inner">
+      <span>© <span id="year">2026</span> Gabriel Freire Ushijima</span>
+      <span>Plain HTML, CSS and a bit of JavaScript. Fig. 1 is solved in your browser.</span>
+      <a href="#top">Back to top ↑</a>
+    </div>
+  </footer>
 
-	// Theme toggle
-	function toggleTheme() {
-		const html = document.documentElement
-		const moon = document.getElementById('icon-moon')
-		const sun  = document.getElementById('icon-sun')
-		if (html.classList.contains('dark')) {
-			html.classList.replace('dark', 'light')
-			moon.style.display = 'none'
-			sun.style.display  = 'block'
-		} else {
-			html.classList.replace('light', 'dark')
-			moon.style.display = 'block'
-			sun.style.display  = 'none'
-		}
-	}
-
-	// Image overlay
-	function openOverlay(img) {
-		document.getElementById('overlay-img').src = img.src
-		document.getElementById('overlay-img').alt = img.alt
-		document.getElementById('overlay').classList.add('open')
-	}
-	function closeOverlay() {
-		document.getElementById('overlay').classList.remove('open')
-	}
-	document.addEventListener('keydown', e => {
-		if (e.key === 'Escape') closeOverlay()
-	})
-
-	// Active nav on scroll
-	const sections = document.querySelectorAll('section[id]')
-	const navLinks = document.querySelectorAll('.nav-link')
-	window.addEventListener('scroll', () => {
-		let current = ''
-		sections.forEach(s => {
-			if (window.scrollY >= s.offsetTop - 80) current = s.id
-		})
-		navLinks.forEach(a => {
-			a.classList.toggle('active', a.getAttribute('href') === '#' + current)
-		})
-	})
-
-
-	window.addEventListener('load', async () => {
-		await new Promise(r => setTimeout(r, 20))
-		window.scrollTo(0, 0)
-	})
-</script>
-
+  <script src="js/site.js?v=11" defer></script>
+  <script type="module" src="js/hero.js?v=11"></script>
 </body>
 </html>

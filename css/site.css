@@ -234,6 +234,17 @@ th.num { text-align: right; }
 .photo figcaption { margin-top: 8px; font-size: 13px; color: var(--muted); }
 .photo-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 16px; }
 .photo-pair figcaption { font-size: 12.5px; margin-top: 6px; }
+.photo-trio { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+.photo-trio .photo img { aspect-ratio: 3 / 4; object-position: center 30%; }
+.photo-trio figcaption { font-size: 12.5px; margin-top: 6px; }
+.photo-note { margin-top: 8px; font-size: 13px; color: var(--muted); }
+.results-grid { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: clamp(24px, 4vw, 48px); align-items: center; }
+.stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin: 0; }
+.stats > div { border-top: 2px solid var(--accent); padding-top: 12px; }
+.stats dt { font-size: 13px; color: var(--muted); }
+.stats dd { margin: 4px 0 6px; font-family: var(--mono); font-size: clamp(30px, 4vw, 44px); font-weight: 500; line-height: 1.1; color: var(--ink); }
+.stats dd small { font-size: .5em; color: var(--muted); }
+.stats p { font-size: 13.5px; line-height: 1.45; color: var(--ink-2); }
 .milestones-title { margin: 36px 0 12px; }
 .milestones li:last-child { border-bottom: 1px solid var(--line); }
 .milestones li { display: grid; grid-template-columns: 84px 1fr; gap: 12px; padding: 9px 0; border-top: 1px solid var(--line); font-size: 14.5px; color: var(--ink-2); }
@@ -349,7 +360,7 @@ th.num { text-align: right; }
 /* ---------- Responsive ---------- */
 @media (max-width: 1020px) {
   .hero { grid-template-columns: 1fr; min-height: 0; }
-  .research-intro, .research-lower { grid-template-columns: 1fr; }
+  .research-intro, .research-lower, .results-grid { grid-template-columns: 1fr; }
   .project { grid-template-columns: 1fr; }
   .project:nth-of-type(even) .project-media { order: 0; }
   .also { grid-template-columns: 1fr; }
@@ -371,6 +382,10 @@ th.num { text-align: right; }
   .plot-readout { margin-left: 0; }
   .plot-button { margin-left: auto; }
 }
+@media (max-width: 560px) {
+  .stats { grid-template-columns: 1fr; }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after { transition: none !important; animation: none !important; }

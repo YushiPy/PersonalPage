@@ -53,14 +53,13 @@ const revealObserver = new IntersectionObserver((entries) => {
 }, { rootMargin: '0px 0px -8% 0px' });
 revealTargets.forEach((el) => revealObserver.observe(el));
 
-const uspSvg = document.querySelector('.usp-svg');
-if (uspSvg) {
+document.querySelectorAll('.usp-svg').forEach((svg) => {
   new IntersectionObserver((entries, obs) => {
     if (entries[0].isIntersecting) {
-      setTimeout(() => uspSvg.classList.add('is-drawn'), 250);
+      setTimeout(() => svg.classList.add('is-drawn'), 250);
       obs.disconnect();
     }
-  }, { threshold: 0.35 }).observe(uspSvg);
-}
+  }, { threshold: 0.35 }).observe(svg);
+});
 
 document.getElementById('year').textContent = new Date().getFullYear();
